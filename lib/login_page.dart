@@ -19,7 +19,7 @@ class _login_pageState extends State<login_page> {
       body: Column(
         children: [
           Text(
-            "welcome to aplication" + statusLogin.toString(),
+            "welcome to aplication$statusLogin",
             style: TextStyle(
               fontSize: 20,
               color: Colors.blue,

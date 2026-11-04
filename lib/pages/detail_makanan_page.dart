@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class DetailMakananPage extends StatelessWidget {
-  DetailMakananPage({super.key});
+  const DetailMakananPage({super.key});
 
   @override
   Widget build(BuildContext context) {

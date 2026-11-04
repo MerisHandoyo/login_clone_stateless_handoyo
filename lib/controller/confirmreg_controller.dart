@@ -7,6 +7,7 @@ class ConfirmregController extends GetxController {
   late String alamat;
   late String email;
   late String noWa;
+  @override
   void onInit() {
     super.onInit();
     final arguments = Get.arguments;

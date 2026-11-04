@@ -1,10 +1,14 @@
 import 'package:coba_flutter/components/custom_button.dart';
 import 'package:coba_flutter/components/custom_icon.dart';
 import 'package:coba_flutter/components/custom_text.dart';
+import 'package:coba_flutter/controller/login_clone_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class loginClonePage extends StatelessWidget {
-  const loginClonePage({super.key});
+  loginClonePage({super.key});
+
+  final controller = Get.put(LoginCloneController());
 
   @override
   Widget build(BuildContext context) {
@@ -30,8 +34,21 @@ class loginClonePage extends StatelessWidget {
               ),
               SizedBox(height: 20),
               TextField(
+                controller: controller.txtUsername,
                 decoration: InputDecoration(
-                  hintText: "Contoh: 08123456789",
+                  hintText: "Isi Username",
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(16)),
+                  ),
+                  prefixIcon: Icon(Icons.phone_android),
+                ),
+                 
+              ),
+              SizedBox(height: 20),
+              TextField(
+                controller: controller.txtPassword,
+                decoration: InputDecoration(
+                  hintText: "Isi Password",
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.all(Radius.circular(16)),
                   ),
@@ -39,10 +56,21 @@ class loginClonePage extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 20),
-              SizedBox(
-                height: 50,
-                child: ElevatedButton(onPressed: () {}, child: Text("Lanjut")),
+              
+              Obx(
+                () => controller.isLoading.value
+                    ? Center(child: CircularProgressIndicator())
+                    : SizedBox(
+                        height: 50,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            controller.login();
+                          },
+                          child: Text("Login"),
+                        ),
+                      ),
               ),
+
               SizedBox(height: 20),
               Row(
                 children: [
