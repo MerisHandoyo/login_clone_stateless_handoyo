@@ -22,8 +22,16 @@ class HomePage extends StatelessWidget {
           ),
           SizedBox(
             height: 200,
-            child: Obx(
-              () => ListView.builder(
+            child: Obx(() {
+              if (controller.isLoading.value) {
+                return Center(child: CircularProgressIndicator());
+              }
+
+              if (controller.listMakanan.isEmpty) {
+                return Center(child: Text("Data makanan tidak tersedia"));
+              }
+
+              return ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: controller.listMakanan.length,
                 itemBuilder: (context, index) {
@@ -36,7 +44,7 @@ class HomePage extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Image.network(
-                              makanan.gambar,
+                              makanan.thumbnail,
                               width: double.infinity,
                               fit: BoxFit.cover,
                               errorBuilder: (context, error, stackTrace) {
@@ -48,8 +56,8 @@ class HomePage extends StatelessWidget {
                             padding: EdgeInsets.all(8),
                             child: Column(
                               children: [
-                                Text(makanan.namaMakanan),
-                                Text(makanan.hargaMakanan),
+                                Text(makanan.title),
+                                Text("Rp ${makanan.price}"),
                               ],
                             ),
                           ),
@@ -58,8 +66,8 @@ class HomePage extends StatelessWidget {
                     ),
                   );
                 },
-              ),
-            ),
+              );
+            }),
           ),
         ],
       ),

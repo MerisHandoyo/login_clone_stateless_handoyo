@@ -10,15 +10,13 @@ class DetailMakananPage extends StatelessWidget {
     final MakananModel makanan = Get.arguments;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(makanan.namaMakanan),
-      ),
+      appBar: AppBar(title: Text(makanan.title)),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Image.network(
-              makanan.gambar,
+              makanan.thumbnail,
               width: double.infinity,
               height: 250,
               fit: BoxFit.cover,
@@ -29,34 +27,22 @@ class DetailMakananPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    makanan.namaMakanan,
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    makanan.title,
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 8),
-                  Text(
-                    makanan.hargaMakanan,
-                    style: TextStyle(fontSize: 18),
-                  ),
+                  Text("Rp ${makanan.price}", style: TextStyle(fontSize: 18)),
                   SizedBox(height: 8),
                   Text(
                     "Rating: ${makanan.rating}",
                     style: TextStyle(fontSize: 16),
                   ),
                   SizedBox(height: 16),
-                  Text(
-                    makanan.deskripsi,
-                    style: TextStyle(fontSize: 16),
-                  ),
+                  Text(makanan.description, style: TextStyle(fontSize: 16)),
                   SizedBox(height: 20),
                   Text(
                     "Review",
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 10),
                   ListView.builder(
@@ -65,11 +51,10 @@ class DetailMakananPage extends StatelessWidget {
                     itemCount: makanan.reviews.length,
                     itemBuilder: (context, index) {
                       final review = makanan.reviews[index];
-
                       return ListTile(
-                        title: Text(review.nama),
-                        subtitle: Text(review.ulasan),
-                        trailing: Text("${review.bintang} ⭐"),
+                        title: Text(review.reviewerName),
+                        subtitle: Text(review.comment),
+                        trailing: Text("${review.rating} ⭐"),
                       );
                     },
                   ),

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:coba_flutter/models/login_model.dart';
 import 'package:coba_flutter/pages/main_menu_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -10,6 +11,8 @@ class LoginCloneController extends GetxController{
   TextEditingController txtPassword = TextEditingController();
  
   var isLoading = false.obs;
+
+  var loginModel = Rxn<LoginModel>();
 
   void login() async{
     if(txtUsername.text.toString().isEmpty || txtPassword.text.toString().isEmpty){
@@ -26,9 +29,9 @@ class LoginCloneController extends GetxController{
         });
          isLoading.value = false;
          if(response.statusCode == 200){
-          final data = jsonDecode(response.body);
-          if(data['status'] == true){
-            Get.snackbar("berhasil", data['message']);
+          loginModel.value = loginModelFromJson(response.body);
+          if(loginModel.value?.status == true){
+            Get.snackbar("berhasil", loginModel.value!.message.toString());
             Get.offAllNamed('/main_menu');
           }else{
             Get.snackbar("gagal", "cek internet connection");

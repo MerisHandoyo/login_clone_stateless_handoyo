@@ -12,14 +12,20 @@ class ListmakananPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("List Makanan")),
-      body: Obx(
-        () => ListView.builder(
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return Center(child: CircularProgressIndicator());
+        }
+        if (controller.listMakanan.isEmpty) {
+          return Center(child: Text("Data makanan tidak tersedia"));
+        }
+        return ListView.builder(
           itemCount: controller.listMakanan.length,
           itemBuilder: (context, index) {
             final makanan = controller.listMakanan[index];
 
             return Dismissible(
-              key: ValueKey(makanan.namaMakanan),
+              key: ValueKey(makanan.id),
               direction: DismissDirection.startToEnd,
               background: Container(
                 color: Colors.red,
@@ -35,15 +41,21 @@ class ListmakananPage extends StatelessWidget {
                   Get.toNamed(Routes.detail_makanan, arguments: makanan);
                 },
                 child: ListTile(
-                  title: Text(makanan.namaMakanan),
-                  subtitle: Text(makanan.hargaMakanan),
+                  leading: Image.network(
+                    makanan.thumbnail,
+                    width: 50,
+                    height: 50,
+                    fit: BoxFit.cover,
+                  ),
+                  title: Text(makanan.title),
+                  subtitle: Text("Rp ${makanan.price}"),
                   trailing: Icon(Icons.arrow_forward_ios),
                 ),
               ),
             );
           },
-        ),
-      ),
+        );
+      }),
     );
   }
 }
