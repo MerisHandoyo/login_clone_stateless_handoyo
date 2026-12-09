@@ -1,7 +1,5 @@
-import 'dart:convert';
-
 import 'package:coba_flutter/models/login_model.dart';
-import 'package:coba_flutter/pages/main_menu_page.dart';
+import 'package:coba_flutter/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -32,7 +30,7 @@ class LoginCloneController extends GetxController{
           loginModel.value = loginModelFromJson(response.body);
           if(loginModel.value?.status == true){
             Get.snackbar("berhasil", loginModel.value!.message.toString());
-            Get.offAllNamed('/main_menu');
+            Get.toNamed(Routes.main_menu);
           }else{
             Get.snackbar("gagal", "cek internet connection");
           }
